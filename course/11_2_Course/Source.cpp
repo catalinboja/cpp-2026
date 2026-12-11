@@ -103,6 +103,22 @@ public:
 		//this->Person::setName(newName);
 		this->name = newName;
 	}
+
+	void operator +=(int value) {
+
+	}
+
+	Student operator+(int value) {
+
+	}
+
+	int operator()(int min, int max) {
+
+	}
+
+	string operator()(string name, int a, int b) {
+
+	}
 };
 
 class MasterStudent : public Student {
@@ -148,6 +164,23 @@ void doSomething(int value) {
 
 }
 
+class Dummy {
+public:
+	int* values = new int[10];
+	int noValues = 10;
+
+	void operator=(Dummy& d) {
+		if (this == &d) {
+			return;
+		}
+		delete[] this->values;
+		this->values = new int[d.noValues];
+		for (int i = 0; i < d.noValues; i++) {
+			this->values[i] = d.values[i];
+		}
+	}
+};
+
 //polymorphism = overriding + overloading
 
 int main() {
@@ -168,4 +201,16 @@ int main() {
 	PhDStudent* phd = new PhDStudent();
 	delete phd;
 	cout << endl << " ------------------- Destructor";
+
+	Student temp;
+
+	//<<, >>, +, / , - , *, +=, -=, /=, *=, ++ (post pre), -- (post pre)
+	//<, <=, ==, >=, >, !, [], (), cast
+	
+	student += 3;	//overload += to increase the year
+	temp = student + 3;
+	int noOfGrades = student(6, 8); //return how many grades the student has between 6 and 8
+	string strangeResult = student("name", 23, 7);
+
+	temp = temp;
 }
