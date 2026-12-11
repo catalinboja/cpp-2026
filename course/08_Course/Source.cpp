@@ -86,6 +86,10 @@ public:
 
 	//the move operator =
 	void operator=(Company&& c) {
+		//avoid memory leak
+		delete[] this->montlhyIncome;
+		
+		//move the address between the 2 pointers
 		this->noOfEmployees = c.noOfEmployees;
 		this->montlhyIncome = c.montlhyIncome;
 		c.montlhyIncome = nullptr;
